@@ -5,10 +5,12 @@ import ProfileView from './pages/ProfileView';
 import UploadView from './pages/UploadView';
 import AuraDetailsView from './pages/AuraDetailsView';
 import Navbar from './components/Navbar';
+import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen bg-brand-dark">
         <div className="flex-1 overflow-y-auto">
           <Routes>
