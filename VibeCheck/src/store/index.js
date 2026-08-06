@@ -1,8 +1,5 @@
 import { create } from 'zustand';
 
-// Since we are mocking a database for the demo, we will use zustand to keep our state in memory.
-// It will handle Users, Auras (posts), Points, Titles, Quests, and Events (NGO activities).
-
 const useStore = create((set) => ({
   // Current logged in user
   user: {
@@ -70,7 +67,7 @@ const useStore = create((set) => ({
       description: 'Upload a Vibe from downtown to earn 50 bonus points!',
       targetLatitude: 40.7128,
       targetLongitude: -74.0060,
-      radius: 5000, // meters
+      radius: 500, // meters
       pointsReward: 50,
       expiresAt: Date.now() + 14400000, // 4 hours from now
     }
@@ -78,13 +75,7 @@ const useStore = create((set) => ({
 
   // Actions
   addAura: (aura) => set((state) => {
-    // Check if aura completes any quest
-    let earnedPoints = 10; // Base points for posting
-    const updatedQuests = [...state.quests];
-
-    // Simple quest checking logic based on distance could go here
-    // For now, we'll just add base points.
-
+    let earnedPoints = 10;
     return {
       auras: [aura, ...state.auras],
       user: { ...state.user, points: state.user.points + earnedPoints }
