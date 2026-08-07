@@ -1,6 +1,5 @@
 import useStore from '../store';
-import { Award, Target, Zap, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Award, Target, Zap, Activity, Clock, Image as ImageIcon } from 'lucide-react';
 
 export default function ProfileView() {
   const user = useStore(state => state.user);
@@ -9,128 +8,99 @@ export default function ProfileView() {
 
   const userAuras = auras.filter(a => a.userId === user.id);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
-  };
-
   return (
-    <div className="min-h-screen bg-transparent text-white pb-32">
-      {/* Header Profile with heavy Glassmorphism */}
-      <div className="relative pt-12 pb-8 px-6 flex flex-col items-center border-b border-white/5 bg-[#050505]/40 backdrop-blur-3xl overflow-hidden">
+    <div className="min-h-screen bg-zinc-50 text-zinc-900 pb-32">
+      {/* Premium Minimal Header */}
+      <div className="bg-white border-b border-zinc-200 px-6 pt-12 pb-8 flex flex-col items-center">
 
-        {/* Decorative elements */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-purple via-brand-teal to-brand-gold opacity-50"></div>
-        <Sparkles className="absolute top-12 left-10 text-brand-purple/20" size={40} />
-
-        <div className="relative">
-          <img src={user.avatar} alt="avatar" className="w-28 h-28 rounded-full border-[3px] border-white/10 bg-[#111] mb-5 relative z-10" />
-          {/* Glowing ring */}
-          <div className="absolute inset-[-5px] rounded-full border-2 border-brand-purple/50 shadow-[0_0_30px_rgba(98,0,238,0.6)] animate-[spin_10s_linear_infinite]"></div>
-          <div className="absolute inset-[-10px] rounded-full border border-brand-teal/30 shadow-[0_0_20px_rgba(3,218,198,0.3)] animate-[spin_15s_linear_infinite_reverse]"></div>
+        <div className="relative mb-6">
+          <div className="w-24 h-24 rounded-full border border-zinc-200 p-1 bg-white shadow-sm">
+            <img src={user.avatar} alt="avatar" className="w-full h-full rounded-full object-cover bg-zinc-50" />
+          </div>
+          <div className="absolute bottom-0 right-0 w-6 h-6 bg-indigo-500 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+            <Award size={12} className="text-white" />
+          </div>
         </div>
 
-        <h1 className="text-3xl font-black tracking-tight mb-8 drop-shadow-md">{user.name}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 mb-1">{user.name}</h1>
+        <p className="text-zinc-500 text-sm font-medium mb-8">Enterprise Member since 2026</p>
 
-        <div className="flex w-full justify-around bg-[#0a0a0a]/80 backdrop-blur-xl p-5 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-teal/5 to-brand-purple/5"></div>
-          <div className="absolute top-0 -inset-full h-full w-1/2 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-5 group-hover:animate-shine" />
-
-          <div className="flex flex-col items-center relative z-10">
-            <Zap className="text-brand-teal mb-2 drop-shadow-[0_0_10px_rgba(3,218,198,0.8)]" size={24} />
-            <span className="text-3xl font-black text-white">{user.points}</span>
-            <span className="text-[10px] font-bold text-brand-teal tracking-widest mt-1">VIBE POINTS</span>
+        {/* Stats Grid */}
+        <div className="flex w-full max-w-sm justify-between bg-zinc-50 p-1 rounded-2xl border border-zinc-200">
+          <div className="flex-1 flex flex-col items-center py-3 bg-white rounded-xl shadow-sm border border-zinc-100">
+            <span className="text-2xl font-bold text-zinc-900">{user.points}</span>
+            <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest mt-1 flex items-center gap-1"><Zap size={10}/> Points</span>
           </div>
-
-          <div className="w-px bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
-
-          <div className="flex flex-col items-center relative z-10">
-            <Award className="text-brand-purple mb-2 drop-shadow-[0_0_10px_rgba(98,0,238,0.8)]" size={24} />
-            <span className="text-3xl font-black text-white">{userAuras.length}</span>
-            <span className="text-[10px] font-bold text-brand-purple tracking-widest mt-1">AURAS CAST</span>
+          <div className="w-2"></div>
+          <div className="flex-1 flex flex-col items-center py-3 bg-white rounded-xl shadow-sm border border-zinc-100">
+            <span className="text-2xl font-bold text-zinc-900">{userAuras.length}</span>
+            <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest mt-1 flex items-center gap-1"><Activity size={10}/> Activities</span>
           </div>
         </div>
       </div>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-        className="p-6 flex flex-col gap-10 mt-4 relative z-10"
-      >
-        {/* Titles */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-sm font-black text-gray-500 mb-4 tracking-widest uppercase flex items-center gap-2">
-            <Award size={16} /> Earned Titles
-          </h2>
-          <div className="flex flex-wrap gap-3">
+      <div className="max-w-2xl mx-auto p-6 flex flex-col gap-10 mt-4">
+
+        {/* Badges */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+              <Award size={16} className="text-indigo-500" /> Active Certifications
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
             {user.titles.map((title, i) => (
-              <div key={i} className="bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] border border-white/10 px-5 py-2.5 rounded-2xl shadow-xl">
-                <span className="text-brand-gold font-bold text-sm drop-shadow-[0_0_5px_rgba(255,215,0,0.5)]">{title}</span>
+              <div key={i} className="bg-white border border-zinc-200 px-4 py-2 rounded-lg shadow-sm">
+                <span className="text-zinc-700 font-semibold text-xs">{title}</span>
               </div>
             ))}
           </div>
-        </motion.section>
+        </section>
 
         {/* Quests */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-sm font-black text-gray-500 mb-4 tracking-widest uppercase flex items-center gap-2">
-            <Target size={16} /> Active Quests
+        <section>
+          <h2 className="text-sm font-bold text-zinc-900 tracking-tight flex items-center gap-2 mb-4">
+            <Target size={16} className="text-indigo-500" /> Organizational Objectives
           </h2>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             {quests.map(quest => (
-              <div key={quest.id} className="bg-[#111]/80 backdrop-blur-md p-5 rounded-3xl border-l-4 border-l-brand-gold border border-white/5 relative overflow-hidden group hover:border-white/20 transition-all">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-brand-gold/5 rounded-full blur-[30px] -translate-y-1/2 translate-x-1/2"></div>
-
-                <h3 className="font-bold text-lg text-white mb-2">{quest.title}</h3>
-                <p className="text-sm text-gray-400 mb-4 leading-relaxed">{quest.description}</p>
-                <div className="inline-flex items-center gap-1 bg-brand-teal/10 border border-brand-teal/30 px-3 py-1.5 rounded-xl">
-                  <Zap size={14} className="text-brand-teal" />
-                  <span className="text-brand-teal text-xs font-black tracking-wide">+{quest.pointsReward} PTS</span>
+              <div key={quest.id} className="bg-white p-5 rounded-xl border border-zinc-200 shadow-sm relative overflow-hidden group hover:border-zinc-300 transition-colors">
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500"></div>
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold text-zinc-900">{quest.title}</h3>
+                  <div className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-1 rounded-md">
+                    <span className="text-[10px] font-bold tracking-wider">+{quest.pointsReward} PTS</span>
+                  </div>
                 </div>
+                <p className="text-sm text-zinc-500 leading-relaxed flex items-center gap-2">
+                  <Clock size={14} /> {quest.description}
+                </p>
               </div>
             ))}
           </div>
-        </motion.section>
+        </section>
 
-        {/* History */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-sm font-black text-gray-500 mb-4 tracking-widest uppercase flex items-center gap-2">
-            <Sparkles size={16} /> Aura Archive
+        {/* History Gallery */}
+        <section>
+          <h2 className="text-sm font-bold text-zinc-900 tracking-tight flex items-center gap-2 mb-4">
+            <ImageIcon size={16} className="text-indigo-500" /> Data Log
           </h2>
-          <div className="flex overflow-x-auto gap-5 pb-6 hide-scrollbar -mx-6 px-6">
+          <div className="grid grid-cols-3 gap-3">
             {userAuras.map(aura => (
-              <div key={aura.id} className="min-w-[140px] h-[180px] rounded-3xl overflow-hidden relative flex-shrink-0 border border-white/10 group cursor-pointer">
-                <img src={aura.image} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="aura" />
-
-                {/* Glass overlay details */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
-                <div className="absolute bottom-3 left-3 right-3 bg-black/40 backdrop-blur-md rounded-xl p-2 border border-white/10">
-                   <p className="text-[10px] font-bold text-white truncate text-center" style={{ color: aura.vibeColor, textShadow: `0 0 10px ${aura.vibeColor}` }}>
-                     {aura.type.toUpperCase()}
-                   </p>
-                </div>
-
-                {/* Color Strip */}
-                <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: aura.vibeColor, boxShadow: `0 0 15px ${aura.vibeColor}` }}></div>
+              <div key={aura.id} className="aspect-square rounded-xl overflow-hidden relative border border-zinc-200 cursor-pointer group">
+                <img src={aura.image} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="log" />
+                <div className="absolute inset-0 bg-zinc-900/0 group-hover:bg-zinc-900/10 transition-colors"></div>
               </div>
             ))}
             {userAuras.length === 0 && (
-              <div className="w-full bg-[#111] border border-dashed border-white/20 rounded-3xl h-[180px] flex items-center justify-center">
-                <p className="text-gray-500 text-sm font-medium">Archive empty. Share a vibe.</p>
+              <div className="col-span-3 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl py-12 flex flex-col items-center justify-center text-zinc-500">
+                <ImageIcon size={24} className="mb-2 text-zinc-300" />
+                <span className="text-sm font-medium">No logs recorded</span>
               </div>
             )}
           </div>
-        </motion.section>
-      </motion.div>
+        </section>
+      </div>
     </div>
   );
 }

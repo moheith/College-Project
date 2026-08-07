@@ -1,44 +1,39 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Map, Users, User } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Map, LayoutGrid, User } from 'lucide-react';
 
 export default function Navbar() {
   const location = useLocation();
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="fixed bottom-0 w-full bg-[#050505]/80 backdrop-blur-2xl border-t border-white/5 z-[9999] px-8 py-5 pb-safe flex justify-between items-center shadow-[0_-15px_40px_rgba(0,0,0,0.8)]">
-      {[
-        { path: '/map', icon: Map, label: 'RADAR' },
-        { path: '/community', icon: Users, label: 'IMPACT' },
-        { path: '/profile', icon: User, label: 'NEXUS' }
-      ].map(({ path, icon: Icon, label }) => {
-        const active = isActive(path);
-        return (
-          <Link key={path} to={path} className="relative flex flex-col items-center gap-1.5 group w-16">
-            <div className="relative">
-              <Icon
-                size={26}
-                className={`transition-all duration-500 ${active ? 'text-brand-teal scale-110 drop-shadow-[0_0_12px_rgba(3,218,198,0.8)]' : 'text-gray-600 group-hover:text-gray-400'}`}
-              />
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] px-6 safe-area-bottom">
+      <nav className="bg-white/80 backdrop-blur-xl border border-zinc-200/80 px-2 py-2 rounded-2xl flex items-center gap-2 shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
+        {[
+          { path: '/map', icon: Map, label: 'Radar' },
+          { path: '/community', icon: LayoutGrid, label: 'Feed' },
+          { path: '/profile', icon: User, label: 'Profile' }
+        ].map(({ path, icon: Icon, label }) => {
+          const active = isActive(path);
+          return (
+            <Link
+              key={path}
+              to={path}
+              className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-200 ${
+                active
+                  ? 'bg-zinc-900 text-white shadow-sm'
+                  : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
+              }`}
+            >
+              <Icon size={18} strokeWidth={active ? 2.5 : 2} />
               {active && (
-                <div className="absolute inset-0 bg-brand-teal/20 blur-md rounded-full scale-150 animate-pulse"></div>
+                <span className="text-sm font-semibold tracking-tight">
+                  {label}
+                </span>
               )}
-            </div>
-
-            <span className={`text-[9px] font-black tracking-widest transition-colors duration-500 ${active ? 'text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]' : 'text-gray-600'}`}>
-              {label}
-            </span>
-
-            {active && (
-              <motion.div
-                layoutId="nav-indicator"
-                className="absolute -top-6 w-12 h-1 bg-gradient-to-r from-transparent via-brand-teal to-transparent shadow-[0_0_15px_rgba(3,218,198,1)]"
-              />
-            )}
-          </Link>
-        );
-      })}
-    </nav>
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
   );
 }

@@ -4,20 +4,26 @@ import 'leaflet/dist/leaflet.css';
 import { divIcon } from 'leaflet';
 import useStore from '../store';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Navigation } from 'lucide-react';
+import { Camera, Navigation, User, MapPin } from 'lucide-react';
 
-// Helper component to recenter map when location changes
-function MapController({ center }) {
+// Controller handles explicit pan actions without fighting user interaction
+function MapController({ targetCenter, shouldPan }) {
   const map = useMap();
   useEffect(() => {
-    map.setView(center, map.getZoom());
-  }, [center, map]);
+    if (shouldPan && targetCenter) {
+      map.setView(targetCenter, map.getZoom(), { animate: true, duration: 1 });
+    }
+  }, [shouldPan, targetCenter, map]);
   return null;
 }
 
 export default function MapView() {
-  const [position, setPosition] = useState([40.7128, -74.0060]); // Default NY
+  const [position, setPosition] = useState([40.7128, -74.0060]);
+  const [targetCenter, setTargetCenter] = useState(null);
+  const [shouldPan, setShouldPan] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
+  const [hasLocatedOnce, setHasLocatedOnce] = useState(false);
+
   const auras = useStore(state => state.auras);
   const quests = useStore(state => state.quests);
   const navigate = useNavigate();
@@ -27,42 +33,52 @@ export default function MapView() {
     if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          setPosition([pos.coords.latitude, pos.coords.longitude]);
+          const newPos = [pos.coords.latitude, pos.coords.longitude];
+          setPosition(newPos);
+          setTargetCenter(newPos);
+          setShouldPan(true);
           setIsLocating(false);
+          setHasLocatedOnce(true);
+          // Reset pan trigger after animation
+          setTimeout(() => setShouldPan(false), 1000);
         },
         (err) => {
           console.log("Location access denied or failed", err);
           setIsLocating(false);
-        }
+        },
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
       );
     }
   };
 
+  // Only locate once on initial mount
   useEffect(() => {
-    handleLocateMe();
-  }, []);
+    if (!hasLocatedOnce) {
+      handleLocateMe();
+    }
+  }, [hasLocatedOnce]);
 
   const createCustomIcon = (aura) => {
     return divIcon({
-      className: 'custom-icon',
+      className: 'bg-transparent border-none',
       html: `
-        <div class="relative w-14 h-14 rounded-full border-[3px] shadow-2xl overflow-hidden flex items-center justify-center bg-[#1a1a1a] cursor-pointer hover:scale-110 hover:z-50 transition-all duration-300 group" style="border-color: ${aura.vibeColor}; box-shadow: 0 0 20px ${aura.vibeColor}60;">
-          <img src="${aura.userAvatar}" alt="avatar" class="w-full h-full object-cover opacity-90 group-hover:opacity-100" />
-          <div class="absolute inset-0 rounded-full border border-white/20"></div>
-          <div class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-[#1a1a1a] shadow-sm" style="background-color: ${aura.vibeColor};"></div>
+        <div class="relative w-12 h-12 rounded-full border-2 border-white shadow-lg overflow-hidden flex items-center justify-center bg-zinc-900 cursor-pointer hover:scale-105 hover:z-50 transition-all duration-200 group">
+          <img src="${aura.userAvatar}" alt="avatar" class="w-full h-full object-cover" />
+          <div class="absolute bottom-0 right-0 w-3 h-3 rounded-full border border-white" style="background-color: ${aura.vibeColor};"></div>
         </div>
       `,
-      iconSize: [56, 56],
-      iconAnchor: [28, 28]
+      iconSize: [48, 48],
+      iconAnchor: [24, 24]
     });
   };
 
   const createQuestIcon = () => {
     return divIcon({
-      className: 'quest-icon',
+      className: 'bg-transparent border-none',
       html: `
-        <div class="bg-gradient-to-r from-brand-gold to-yellow-600 text-black font-black px-3 py-1.5 rounded-full border-2 border-[#1a1a1a] shadow-[0_5px_15px_rgba(255,215,0,0.5)] text-xs flex items-center justify-center animate-bounce">
-          🎯 QUEST
+        <div class="bg-indigo-600 text-white font-semibold px-3 py-1.5 rounded-full border-2 border-white shadow-lg text-xs flex items-center justify-center shadow-[0_4px_14px_0_rgba(79,70,229,0.39)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          Quest
         </div>
       `,
       iconSize: [80, 30],
@@ -71,15 +87,7 @@ export default function MapView() {
   };
 
   return (
-    <div className="relative w-full h-screen z-0 bg-[#0a0a0a]">
-      {/* Header Overlay */}
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-black/80 to-transparent z-[1000] pointer-events-none" />
-      <div className="absolute top-6 left-6 z-[1000] pointer-events-auto">
-        <h1 className="text-2xl font-black tracking-tighter text-white drop-shadow-md">
-          VIBE<span className="text-brand-teal">CHECK</span>
-        </h1>
-      </div>
-
+    <div className="relative w-full h-screen z-0 bg-zinc-950">
       <MapContainer
         center={position}
         zoom={13}
@@ -87,37 +95,48 @@ export default function MapView() {
         className="z-0"
         zoomControl={false}
       >
-        <MapController center={position} />
+        <MapController targetCenter={targetCenter} shouldPan={shouldPan} />
 
+        {/* Professional, clean dark map tiles */}
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+          className="map-tiles-grayscale"
         />
 
-        {/* User Location Marker (Pulse Effect) */}
-        <Marker
-          position={position}
-          icon={divIcon({
-            className: 'user-location-marker',
-            html: `<div class="relative flex items-center justify-center w-6 h-6"><div class="absolute w-full h-full bg-brand-teal rounded-full animate-ping opacity-75"></div><div class="relative w-3 h-3 bg-white rounded-full border-2 border-brand-teal shadow-[0_0_10px_#03DAC6]"></div></div>`,
-            iconSize: [24, 24],
-            iconAnchor: [12, 12]
-          })}
-        />
+        {/* User Location Marker */}
+        {hasLocatedOnce && (
+          <Marker
+            position={position}
+            icon={divIcon({
+              className: 'bg-transparent border-none',
+              html: `<div class="w-4 h-4 bg-indigo-600 rounded-full border-2 border-white shadow-[0_0_0_4px_rgba(79,70,229,0.2)]"></div>`,
+              iconSize: [16, 16],
+              iconAnchor: [8, 8]
+            })}
+          />
+        )}
 
         {auras.map(aura => (
           <Marker
             key={aura.id}
             position={[aura.latitude, aura.longitude]}
             icon={createCustomIcon(aura)}
-            eventHandlers={{
-              click: () => navigate(`/aura/${aura.id}`)
-            }}
           >
-            <Popup className="custom-popup min-w-[150px]">
-              <div className="text-center font-bold text-white mb-1">{aura.userName}</div>
-              <div className="text-xs text-gray-400 italic bg-[#222] p-2 rounded-lg">"{aura.description.substring(0, 40)}..."</div>
-              <div className="text-brand-teal text-xs font-bold mt-2 hover:underline cursor-pointer">View Full Aura →</div>
+            <Popup className="premium-popup">
+              <div className="p-1">
+                <div className="flex items-center gap-2 mb-2 border-b border-zinc-100 pb-2">
+                  <User size={14} className="text-zinc-500" />
+                  <span className="font-semibold text-zinc-900">{aura.userName}</span>
+                </div>
+                <p className="text-sm text-zinc-600 mb-3 line-clamp-2">"{aura.description}"</p>
+                <button
+                  onClick={() => navigate(`/aura/${aura.id}`)}
+                  className="w-full bg-zinc-900 text-white text-xs font-medium py-2 rounded-md hover:bg-zinc-800 transition-colors"
+                >
+                  View Details
+                </button>
+              </div>
             </Popup>
           </Marker>
         ))}
@@ -126,7 +145,7 @@ export default function MapView() {
           <div key={quest.id}>
             <Circle
               center={[quest.targetLatitude, quest.targetLongitude]}
-              pathOptions={{ fillColor: '#FFD700', color: '#FFD700', fillOpacity: 0.15, weight: 1 }}
+              pathOptions={{ fillColor: '#4f46e5', color: '#4f46e5', fillOpacity: 0.1, weight: 1 }}
               radius={quest.radius}
             />
             <Marker
@@ -137,25 +156,32 @@ export default function MapView() {
         ))}
       </MapContainer>
 
-      {/* Map Controls Overlay */}
-      <div className="absolute right-4 top-1/2 -translate-y-1/2 z-[1000] flex flex-col gap-3 pointer-events-auto">
+      {/* Top Bar Overlay */}
+      <div className="absolute top-0 left-0 w-full p-6 z-[1000] pointer-events-none flex justify-between items-start">
+        <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg shadow-sm border border-zinc-200 pointer-events-auto">
+          <h1 className="font-bold text-zinc-900 tracking-tight">VibeCheck</h1>
+        </div>
+      </div>
+
+      {/* Map Controls */}
+      <div className="absolute right-6 top-24 z-[1000] flex flex-col gap-2 pointer-events-auto">
         <button
           onClick={handleLocateMe}
-          className={`w-12 h-12 bg-[#1a1a1a] border border-[#333] rounded-full flex items-center justify-center text-white shadow-xl hover:bg-[#333] transition-colors ${isLocating ? 'animate-pulse text-brand-teal' : ''}`}
+          className="w-10 h-10 bg-white border border-zinc-200 rounded-lg flex items-center justify-center text-zinc-700 shadow-sm hover:bg-zinc-50 transition-colors focus:ring-2 focus:ring-indigo-500 outline-none"
+          aria-label="Locate me"
         >
-          <Navigation size={20} className={isLocating ? 'animate-spin' : ''} />
+          <Navigation size={18} className={isLocating ? 'animate-spin text-indigo-600' : ''} />
         </button>
       </div>
 
-      {/* Main Upload Button */}
+      {/* Main Action Area */}
       <div className="absolute bottom-24 left-0 w-full z-[1000] flex justify-center pointer-events-auto px-6">
         <button
           onClick={() => navigate('/upload')}
-          className="w-full max-w-sm bg-brand-purple text-white font-black text-lg py-4 rounded-2xl shadow-[0_10px_30px_rgba(98,0,238,0.5)] hover:bg-purple-600 hover:-translate-y-1 transition-all flex justify-center items-center gap-3 border border-purple-400/30 relative overflow-hidden group"
+          className="bg-indigo-600 text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-indigo-700 hover:-translate-y-0.5 transition-all flex justify-center items-center gap-2 active:scale-95"
         >
-          <Camera size={24} className="group-hover:scale-110 transition-transform" />
-          <span>CAPTURE VIBE</span>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shine"></div>
+          <Camera size={18} />
+          <span>Post Update</span>
         </button>
       </div>
     </div>

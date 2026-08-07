@@ -3,79 +3,72 @@
 @tailwind utilities;
 
 body {
-  background-color: #0a0a0a;
-  color: #ffffff;
+  background-color: #fafafa;
+  color: #09090b;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Oxygen,
     Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Hide scrollbar for horizontal scrolling elements */
+/* Hide scrollbar */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .hide-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* Safe area padding for mobile devices (like iPhones with notches) */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 20px);
 }
 
-@layer utilities {
-  .animate-shine {
-    animation: shine 3s infinite;
-  }
+/* Grayscale Map Filter for Sleek Look */
+.map-tiles-grayscale {
+  filter: grayscale(100%) contrast(1.1) opacity(0.9);
 }
 
-@keyframes shine {
-  0% {
-    left: -100%;
-  }
-  20% {
-    left: 200%;
-  }
-  100% {
-    left: 200%;
-  }
-}
-
-/* Leaflet Customizations for Dark Theme */
+/* Premium Leaflet Popup Overrides */
 .leaflet-container {
-  background: #0a0a0a !important;
+  background: #fafafa !important;
   font-family: inherit !important;
 }
 
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-  background-color: #1a1a1a !important;
-  color: white !important;
+  background-color: #ffffff !important;
+  color: #09090b !important;
   border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.8) !important;
-  border: 1px solid #333;
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.15) !important;
+  border: 1px solid #e4e4e7;
 }
 
 .leaflet-popup-content {
-  margin: 12px 16px !important;
+  margin: 12px !important;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
 }
 
 .leaflet-control-zoom a {
-  background-color: #1a1a1a !important;
-  color: white !important;
-  border: 1px solid #333 !important;
+  background-color: #ffffff !important;
+  color: #3f3f46 !important;
+  border: 1px solid #e4e4e7 !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background-color: #333 !important;
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
 }
 
 .leaflet-control-attribution {
-  background-color: rgba(0,0,0,0.5) !important;
-  color: #888 !important;
+  background-color: rgba(255,255,255,0.8) !important;
+  backdrop-filter: blur(4px);
+  color: #71717a !important;
 }
 .leaflet-control-attribution a {
-  color: #03DAC6 !important;
+  color: #4f46e5 !important;
 }

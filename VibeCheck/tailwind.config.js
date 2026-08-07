@@ -7,10 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-dark': '#0a0a0a',
-        'brand-purple': '#6200EE',
-        'brand-teal': '#03DAC6',
-        'brand-gold': '#FFD700',
+        // Standard tailwind colors used for minimalist UI
       }
     },
   },

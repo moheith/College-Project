@@ -1,77 +1,73 @@
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { MapPin, Users, Zap, ArrowRight } from 'lucide-react';
 
 export default function LandingView() {
   const navigate = useNavigate();
 
   return (
-    <div className="relative min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center overflow-hidden">
+    <div className="min-h-screen bg-zinc-50 flex flex-col items-center justify-center overflow-hidden font-sans text-zinc-900 relative">
 
-      {/* Animated Background Orbs */}
-      <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3], rotate: [0, 90, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-        className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-brand-purple/20 rounded-full blur-[120px] pointer-events-none"
-      />
-      <motion.div
-        animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0.4, 0.2], rotate: [0, -90, 0] }}
-        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-brand-teal/20 rounded-full blur-[150px] pointer-events-none"
-      />
+      {/* Premium Minimalist Background Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none mix-blend-overlay"></div>
+      {/* Subtle Glow */}
+      <div className="absolute top-0 w-full h-[500px] bg-indigo-50/50 -translate-y-1/2 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* Main Content */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="relative z-10 flex flex-col items-center text-center px-6"
-      >
-        <motion.div
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", bounce: 0.5, duration: 1 }}
-          className="w-32 h-32 mb-8 rounded-[40px] bg-gradient-to-br from-brand-purple to-brand-teal p-1 shadow-[0_0_50px_rgba(98,0,238,0.4)]"
-        >
-          <div className="w-full h-full bg-[#0a0a0a] rounded-[36px] flex items-center justify-center">
-            <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-teal animate-pulse">V</span>
-          </div>
-        </motion.div>
+      <div className="relative z-10 max-w-4xl mx-auto px-6 flex flex-col items-center text-center">
 
-        <h1 className="text-6xl font-black tracking-tighter mb-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
-          VIBE<span className="text-brand-teal">CHECK</span>
+        {/* Pill Badge */}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-600 mb-8 shadow-sm">
+          <span className="flex h-2 w-2 relative">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+          </span>
+          VibeCheck Enterprise Beta
+        </div>
+
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-zinc-900 mb-6 leading-tight">
+          The Social Map for <br/>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
+            Real-World Impact.
+          </span>
         </h1>
 
-        <p className="text-lg text-gray-400 font-medium mb-12 max-w-sm leading-relaxed">
-          The AI-powered social map. Share your aura, join local quests, and discover the energy of your city.
+        <p className="text-lg md:text-xl text-zinc-500 font-medium mb-10 max-w-2xl leading-relaxed">
+          Discover local events, connect with NGOs, and track community sentiment in real-time. Built for the modern enterprise ecosystem.
         </p>
 
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => navigate('/map')}
-          className="relative group px-12 py-5 bg-transparent overflow-hidden rounded-full border-2 border-brand-teal/50"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-teal/20 to-brand-purple/20 group-hover:opacity-100 transition-opacity"></div>
-          <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
+        <div className="flex flex-col sm:flex-row gap-4 mb-16 w-full sm:w-auto">
+          <button
+            onClick={() => navigate('/map')}
+            className="group px-8 py-4 bg-zinc-900 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all shadow-[0_4px_14px_0_rgba(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] hover:-translate-y-0.5"
+          >
+            Launch Platform
+            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </button>
 
-          <span className="relative z-10 text-white font-black tracking-widest text-lg drop-shadow-md">
-            ENTER THE GRID
-          </span>
-        </motion.button>
-      </motion.div>
+          <button
+            className="px-8 py-4 bg-white text-zinc-700 rounded-xl font-semibold text-sm border border-zinc-200 hover:bg-zinc-50 transition-colors shadow-sm"
+          >
+            Read Documentation
+          </button>
+        </div>
 
-      {/* Footer text */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="absolute bottom-10 text-xs font-bold text-gray-600 tracking-widest uppercase"
-      >
-        BCA Final Year Project
-      </motion.div>
+        {/* Feature Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-3xl mt-8">
+          {[
+            { icon: MapPin, title: 'Location Intelligence', desc: 'Real-time geographic sentiment tracking and clustering.' },
+            { icon: Users, title: 'Community Graph', desc: 'Connect with local NGOs and civic engagement events.' },
+            { icon: Zap, title: 'AI Synthesis', desc: 'Automated contextual analysis of visual data feeds.' }
+          ].map((feature, i) => (
+            <div key={i} className="bg-white/60 backdrop-blur-md p-6 rounded-2xl border border-zinc-200 text-left shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center mb-4 text-indigo-600">
+                <feature.icon size={20} />
+              </div>
+              <h3 className="font-semibold text-zinc-900 mb-2">{feature.title}</h3>
+              <p className="text-sm text-zinc-500 leading-relaxed">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
