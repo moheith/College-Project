@@ -11,8 +11,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="flex flex-col min-h-screen bg-brand-dark">
-        <div className="flex-1 overflow-y-auto">
+      <div className="flex flex-col min-h-screen bg-brand-dark" style={{ minHeight: '100vh', width: '100vw' }}>
+        <div className="flex-1 overflow-y-auto w-full h-full">
           <Routes>
             <Route path="/" element={<MapView />} />
             <Route path="/community" element={<FeedView />} />
