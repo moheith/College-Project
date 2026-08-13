@@ -85,7 +85,7 @@ export default function UploadView() {
 
       <header className="flex justify-between items-center mt-6 mb-8 relative z-10">
         <h1 className="text-3xl font-black tracking-tight">Share Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-teal">Vibe</span></h1>
-        <button onClick={() => navigate(-1)} className="p-3 bg-white/5 hover:bg-white/10 backdrop-blur-md rounded-full transition-colors">
+        <button aria-label="Cancel upload" onClick={() => navigate(-1)} className="p-3 bg-white/5 hover:bg-white/10 backdrop-blur-md rounded-full transition-colors">
           <X size={24} />
         </button>
       </header>

@@ -25,7 +25,7 @@ export default function FeedView() {
             <h1 className="text-xl font-bold tracking-tight text-primary">Global Feed</h1>
             <p className="text-muted-foreground text-xs mt-0.5 font-medium">Real-time intelligence</p>
           </div>
-          <button className="p-2 bg-secondary rounded-md border border-border hover:bg-muted transition-colors">
+          <button aria-label="More options" className="p-2 bg-secondary rounded-md border border-border hover:bg-muted transition-colors">
             <MoreHorizontal size={16} />
           </button>
         </div>
@@ -77,21 +77,21 @@ export default function FeedView() {
 
             {/* Action Bar */}
             <div className="px-4 py-3 flex items-center gap-6">
-              <button
+              <button aria-label={`Like post (${post.likes} likes)`}
                 onClick={() => likePost(post.id)}
                 className="flex items-center gap-2 text-muted-foreground hover:text-red-500 transition-colors group"
               >
                 <Heart size={18} className="group-active:scale-75 transition-transform" />
-                <span className="text-xs font-semibold">{post.likes}</span>
+                <span className="text-xs font-semibold" aria-hidden="true">{post.likes}</span>
               </button>
-              <button
+              <button aria-label={`View comments (${post.commentCount} comments)`}
                 onClick={() => navigate(`/aura/${post.id}`)}
                 className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
               >
                 <MessageSquare size={18} />
-                <span className="text-xs font-semibold">{post.commentCount}</span>
+                <span className="text-xs font-semibold" aria-hidden="true">{post.commentCount}</span>
               </button>
-              <button className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors ml-auto">
+              <button aria-label="Share post" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors ml-auto">
                 <Share2 size={18} />
               </button>
             </div>

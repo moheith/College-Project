@@ -18,7 +18,7 @@ export default function AuraDetailsView() {
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
 
-        <button onClick={() => navigate(-1)} className="absolute top-6 right-6 p-2 bg-black/50 backdrop-blur-md rounded-full text-white">
+        <button aria-label="Go back" onClick={() => navigate(-1)} className="absolute top-6 right-6 p-2 bg-black/50 backdrop-blur-md rounded-full text-white">
           <X size={24} />
         </button>
 
@@ -51,11 +51,11 @@ export default function AuraDetailsView() {
 
         {/* Actions */}
         <div className="flex gap-6 border-t border-[#333] pt-6">
-          <button className="flex items-center gap-2 text-gray-300 hover:text-red-500 transition-colors">
+          <button aria-label={`Like post (${aura.likes} likes)`} className="flex items-center gap-2 text-gray-300 hover:text-red-500 transition-colors">
             <Heart size={24} />
-            <span className="font-bold">{aura.likes}</span>
+            <span className="font-bold" aria-hidden="true">{aura.likes}</span>
           </button>
-          <button className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+          <button aria-label="Reply to post" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
             <MessageCircle size={24} />
             <span className="font-bold">Reply</span>
           </button>
